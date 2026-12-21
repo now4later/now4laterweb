@@ -51,6 +51,10 @@ export default async function AdminPage() {
         Signed in as {session.user.email}
       </p>
 
+      <p style={{ marginBottom: "24px" }}>
+        <a className="btn btn-primary" href="/chandler">Open CHANDLER command center</a>
+      </p>
+
       <SignOutButton />
 
       <div style={{ marginTop: "40px" }}>
