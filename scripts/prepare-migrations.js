@@ -8,13 +8,13 @@ async function main() {
   try {
     const [state] = await prisma.$queryRaw`
       SELECT
-        to_regclass('public."_prisma_migrations"') AS "migrationTable",
-        to_regclass('public."User"') AS "users",
-        to_regclass('public."Agreement"') AS "agreements",
-        to_regclass('public."Signature"') AS "signatures",
-        to_regclass('public."Payment"') AS "payments",
-        to_regclass('public."UpdateRequest"') AS "updateRequests",
-        to_regclass('public."ProjectFile"') AS "projectFiles"
+        to_regclass('public."_prisma_migrations"')::text AS "migrationTable",
+        to_regclass('public."User"')::text AS "users",
+        to_regclass('public."Agreement"')::text AS "agreements",
+        to_regclass('public."Signature"')::text AS "signatures",
+        to_regclass('public."Payment"')::text AS "payments",
+        to_regclass('public."UpdateRequest"')::text AS "updateRequests",
+        to_regclass('public."ProjectFile"')::text AS "projectFiles"
     `;
     const hasMigrationHistory = Boolean(state.migrationTable);
     const hasExistingPortalSchema = [
