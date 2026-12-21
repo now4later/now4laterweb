@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import SignOutButton from "./sign-out-button";
 import BankConnections from "./bank-connections";
 import PersonalCreditReports from "./personal-credit-reports";
+import LeadPipeline from "./lead-pipeline";
 
 export const dynamic = "force-dynamic";
 
@@ -89,6 +90,7 @@ export default async function DashboardPage() {
         <div className="sidebar-label">COMMAND CENTER</div>
         <a href="#overview" className="nav-item active"><span className="nav-icon">⌂</span> Overview</a>
         <a href="#systems" className="nav-item"><span className="nav-icon">▦</span> Business systems</a>
+        <a href="#lead-pipeline" className="nav-item"><span className="nav-icon">↗</span> Prospects</a>
         <a href="#activity" className="nav-item"><span className="nav-icon">◷</span> Activity & reports</a>
         <div className="sidebar-spacer" />
         <div className="sidebar-owner"><span className="owner-avatar">{session.user.name?.[0] ?? "T"}</span><span><strong>{session.user.name ?? "Owner"}</strong><small>Business owner</small></span></div>
@@ -130,6 +132,8 @@ export default async function DashboardPage() {
           </section>
 
           <BankConnections />
+
+          <LeadPipeline />
 
           {["OWNER", "ADMIN"].includes(session.user.role) && <PersonalCreditReports />}
 
