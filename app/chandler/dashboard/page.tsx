@@ -6,6 +6,7 @@ import SignOutButton from "./sign-out-button";
 import BankConnections from "./bank-connections";
 import PersonalCreditReports from "./personal-credit-reports";
 import LeadPipeline from "./lead-pipeline";
+import BotStatus from "./bot-status";
 
 export const dynamic = "force-dynamic";
 
@@ -130,6 +131,8 @@ export default async function DashboardPage() {
               </article>)}
             </div>
           </section>
+
+          <BotStatus />
 
           <BankConnections />
 

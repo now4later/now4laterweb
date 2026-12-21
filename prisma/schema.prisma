@@ -214,6 +214,13 @@ enum CreditReportSource {
   OTHER
 }
 
+enum BotRunStatus {
+  RUNNING
+  SUCCEEDED
+  BLOCKED
+  FAILED
+}
+
 model Campaign {
   id          String          @id @default(cuid())
   name        String
@@ -323,6 +330,7 @@ model Lead {
   phone           String?
   source          String?
   sourceUrl       String?
+  sourceRecordId  String?  @unique
   serviceInterest String?
   status          String   @default("NEW")
   notes           String?
@@ -330,6 +338,21 @@ model Lead {
   updatedAt       DateTime @updatedAt
   @@index([status, createdAt])
   @@index([businessName])
+}
+
+model BotRun {
+  id          String       @id @default(cuid())
+  botKey      String
+  status      BotRunStatus @default(RUNNING)
+  startedAt   DateTime     @default(now())
+  finishedAt  DateTime?
+  foundCount  Int          @default(0)
+  createdCount Int         @default(0)
+  summary     String?      @db.Text
+  error       String?      @db.Text
+  details     Json?
+  @@index([botKey, startedAt])
+  @@index([status, startedAt])
 }
 
 // CHANDLER data uses separate tables in the shared application database.

@@ -149,6 +149,32 @@
 .chandler-app .lead-empty,.chandler-app .lead-message{ color:#aab5bd; font-size:10px; padding:11px 0; }
 .chandler-app .lead-message{ color:#c7e6a3; }
 .chandler-app .lead-footnote{ display:block; color:#72808b; font-size:9px; line-height:1.5; margin-top:14px; }
+.chandler-app .bot-status-panel{ padding-bottom:18px; }
+.chandler-app .bot-worker-row{ display:flex; align-items:center; justify-content:space-between; gap:20px; border-top:1px solid #252d35; padding:14px 0; }
+.chandler-app .bot-worker-row strong,.chandler-app .bot-worker-row small{ display:block; }
+.chandler-app .bot-worker-row strong{ color:#edf1f3; font-size:12px; }
+.chandler-app .bot-worker-row small{ color:#84919c; font-size:10px; margin-top:5px; line-height:1.5; }
+.chandler-app .bot-state{ display:inline-flex; align-items:center; gap:7px; white-space:nowrap; border:1px solid #494035; background:#211b16; color:#dfbd91; border-radius:999px; padding:7px 10px; font-size:9px; }
+.chandler-app .bot-state i,.chandler-app .bot-run-dot{ width:6px; height:6px; flex:0 0 6px; border-radius:50%; background:#d4a461; }
+.chandler-app .bot-state-ready{ border-color:#35462c; background:#172015; color:#c5e5a3; }
+.chandler-app .bot-state-ready i,.chandler-app .bot-run-succeeded{ background:#b4e36c; }
+.chandler-app .bot-check-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; }
+.chandler-app .bot-check-grid div{ border:1px solid #252d35; border-radius:8px; background:#0f1419; padding:11px; }
+.chandler-app .bot-check-grid span,.chandler-app .bot-check-grid strong{ display:block; }
+.chandler-app .bot-check-grid span{ color:#778590; font-size:9px; }
+.chandler-app .bot-check-grid strong{ color:#dce3e8; font-size:10px; margin-top:7px; }
+.chandler-app .bot-run-list{ margin-top:16px; }
+.chandler-app .bot-run-list h3{ color:#e7edf0; font-size:11px; margin:0 0 8px; }
+.chandler-app .bot-run-list article{ display:flex; gap:10px; align-items:flex-start; border-top:1px solid #20272e; padding:10px 0; }
+.chandler-app .bot-run-dot{ margin-top:4px; background:#d4a461; }
+.chandler-app .bot-run-blocked{ background:#d4a461; }
+.chandler-app .bot-run-failed{ background:#e17f7f; }
+.chandler-app .bot-run-running{ background:#84bce4; }
+.chandler-app .bot-run-list strong,.chandler-app .bot-run-list small{ display:block; }
+.chandler-app .bot-run-list strong{ color:#cbd4da; font-size:10px; }
+.chandler-app .bot-run-list small,.chandler-app .bot-run-list p{ color:#7b8892; font-size:9px; margin-top:5px; line-height:1.5; }
+.chandler-app .bot-disclosure{ display:block; color:#72808b; font-size:9px; line-height:1.5; margin-top:14px; }
+.chandler-app .bot-status-error{ color:#ef9a9a !important; }
 .chandler-app .dashboard-panel > small{ display: block; padding: 8px 0 14px; color: #72808b; font-size: 9px; }
 .chandler-app .dashboard-panel{ margin-top: 24px; padding: 20px 21px 0; background: var(--panel); border: 1px solid #29323a; border-radius: 11px; }
 .chandler-app .panel-heading{ align-items: center; margin-bottom: 11px; }
@@ -183,6 +209,8 @@
   .chandler-app .lead-row{ grid-template-columns:1fr 1fr; }
   .chandler-app .lead-status-label{ grid-column:span 2; }
   .chandler-app .lead-target-note{ flex-basis:100%; margin:2px 0 0; }
+  .chandler-app .bot-check-grid{ grid-template-columns:1fr; }
+  .chandler-app .bot-worker-row{ align-items:flex-start; flex-direction:column; gap:10px; }
   .chandler-app .credit-report-row{ align-items: flex-start; flex-direction: column; }
   .chandler-app .welcome-row{ align-items: flex-start; flex-direction: column; gap: 16px; }
   .chandler-app .stats-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
