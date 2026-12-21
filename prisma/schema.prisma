@@ -13,6 +13,8 @@ datasource db {
 enum Role {
   CLIENT
   ADMIN
+  OWNER
+  TEAM_MEMBER
 }
 
 enum PaymentOption {
@@ -128,4 +130,316 @@ model ProjectFile {
   url             String
   filename        String
   createdAt       DateTime       @default(now())
+}
+
+model ChandlerOwner {
+  id              String            @id @default(cuid())
+  name            String?
+  email           String            @unique
+  campaigns       Campaign[]        @relation("CampaignCreator")
+  approvals       Approval[]
+  auditEvents     AuditEvent[]
+  bankConnections BankConnection[]  @relation("BankConnectionOwner")
+  creditReports   CreditReport[]    @relation("CreditReportOwner")
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+enum CampaignStatus {
+  DRAFT
+  PLANNED
+  ACTIVE
+  PAUSED
+  COMPLETED
+  ARCHIVED
+}
+enum AssetType {
+  IMAGE
+  VIDEO
+  AUDIO
+  DOCUMENT
+  OTHER
+}
+enum SocialPlatform {
+  INSTAGRAM
+  FACEBOOK
+  GOOGLE
+  YOUTUBE
+  TIKTOK
+  LINKEDIN
+  OTHER
+}
+enum ConnectionStatus {
+  PENDING
+  CONNECTED
+  EXPIRED
+  REVOKED
+  ERROR
+}
+enum PublishStatus {
+  DRAFT
+  NEEDS_APPROVAL
+  APPROVED
+  SCHEDULED
+  PUBLISHING
+  PUBLISHED
+  FAILED
+  CANCELLED
+}
+enum ApprovalDecision {
+  APPROVED
+  REJECTED
+  CHANGES_REQUESTED
+}
+enum SupportChannel {
+  SMS
+  VOICE
+  EMAIL
+  WEB
+}
+enum SupportCaseStatus {
+  NEW
+  WAITING_FOR_OWNER
+  WAITING_FOR_CUSTOMER
+  RESOLVED
+  NEEDS_HUMAN
+}
+enum MessageDirection {
+  INBOUND
+  OUTBOUND
+}
+enum CreditReportSource {
+  IDENTITYIQ
+  ANNUAL_CREDIT_REPORT
+  OTHER
+}
+
+model Campaign {
+  id          String          @id @default(cuid())
+  name        String
+  objective   String?
+  audience    String?
+  strategy    String?
+  status      CampaignStatus  @default(DRAFT)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdById String
+  createdBy   ChandlerOwner            @relation("CampaignCreator", fields: [createdById], references: [id])
+  assets      ContentAsset[]
+  posts       PublishJob[]
+  metrics     CampaignMetric[]
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  @@index([status, startsAt])
+}
+
+model ContentAsset {
+  id           String      @id @default(cuid())
+  title        String
+  description  String?
+  type         AssetType
+  storageKey   String
+  mimeType     String?
+  fileSize     Int?
+  originalName String?
+  tags         String[]    @default([])
+  campaignId   String?
+  campaign     Campaign?   @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  uploadedById String?
+  publishJobs  PublishJob[]
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  @@index([campaignId, createdAt])
+}
+
+model SocialAccount {
+  id             String           @id @default(cuid())
+  platform       SocialPlatform
+  displayName    String?
+  externalId     String
+  status         ConnectionStatus @default(PENDING)
+  // Reference an encrypted secret in a dedicated secrets store; never store plaintext tokens.
+  tokenSecretRef String?
+  tokenExpiresAt DateTime?
+  scopes         String[]         @default([])
+  publishJobs    PublishJob[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  @@unique([platform, externalId])
+}
+
+model PublishJob {
+  id              String        @id @default(cuid())
+  caption         String?
+  status          PublishStatus @default(DRAFT)
+  scheduledFor    DateTime?
+  publishedAt     DateTime?
+  externalPostId  String?
+  failureReason   String?
+  campaignId      String?
+  campaign        Campaign?     @relation(fields: [campaignId], references: [id], onDelete: SetNull)
+  socialAccountId String
+  socialAccount   SocialAccount @relation(fields: [socialAccountId], references: [id])
+  assetId         String?
+  asset           ContentAsset? @relation(fields: [assetId], references: [id], onDelete: SetNull)
+  approvals       Approval[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  @@index([status, scheduledFor])
+}
+
+model Approval {
+  id           String           @id @default(cuid())
+  publishJobId String
+  publishJob   PublishJob       @relation(fields: [publishJobId], references: [id], onDelete: Cascade)
+  reviewerId   String
+  reviewer     ChandlerOwner             @relation(fields: [reviewerId], references: [id])
+  decision     ApprovalDecision
+  note         String?
+  createdAt    DateTime         @default(now())
+  @@index([publishJobId, createdAt])
+}
+
+model CampaignMetric {
+  id          String        @id @default(cuid())
+  campaignId  String
+  campaign    Campaign      @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  platform    SocialPlatform
+  metricName  String
+  metricValue Float
+  measuredAt  DateTime      @default(now())
+  source      String?
+  @@index([campaignId, measuredAt])
+}
+
+model Lead {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String?
+  phone     String?
+  source    String?
+  status    String   @default("NEW")
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([status, createdAt])
+}
+
+// CHANDLER data uses separate tables in the shared application database.
+// Provider credentials stay in environment secrets; message IDs are retained
+// for deduplication.
+model SupportCase {
+  id             String            @id @default(cuid())
+  channel        SupportChannel
+  status         SupportCaseStatus @default(NEW)
+  customerName   String?
+  customerPhone  String?
+  customerEmail  String?
+  subject        String?
+  summary        String?
+  messages       SupportMessage[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  @@index([status, updatedAt])
+  @@index([customerPhone, createdAt])
+  @@index([customerEmail, createdAt])
+}
+
+model SupportMessage {
+  id                String          @id @default(cuid())
+  caseId            String
+  supportCase       SupportCase     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  direction         MessageDirection
+  channel           SupportChannel
+  body              String
+  providerMessageId String?         @unique
+  deliveryStatus    String?
+  createdAt         DateTime        @default(now())
+  @@index([caseId, createdAt])
+}
+
+model AuditEvent {
+  id           String   @id @default(cuid())
+  actorId      String?
+  actor        ChandlerOwner?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action       String
+  resourceType String
+  resourceId   String?
+  details      Json?
+  createdAt    DateTime @default(now())
+  @@index([resourceType, resourceId, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model BankConnection {
+  id                    String        @id @default(cuid())
+  itemId                String        @unique
+  institutionId         String?
+  institutionName       String?
+  accessTokenCiphertext String
+  accessTokenIv         String
+  accessTokenAuthTag    String
+  tokenKeyVersion       Int           @default(1)
+  linkedById            String
+  linkedBy              ChandlerOwner          @relation("BankConnectionOwner", fields: [linkedById], references: [id])
+  accounts              BankAccount[]
+  transactionsCursor    String?
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+  @@index([linkedById, createdAt])
+}
+
+model BankAccount {
+  id                   String         @id @default(cuid())
+  accountId            String
+  connectionId         String
+  connection           BankConnection @relation(fields: [connectionId], references: [id], onDelete: Cascade)
+  transactions         BankTransaction[]
+  name                 String
+  officialName         String?
+  mask                 String?
+  type                 String?
+  subtype              String?
+  currentBalance       Float?
+  availableBalance     Float?
+  currencyCode         String?
+  unofficialCurrencyCode String?
+  lastSyncedAt         DateTime       @default(now())
+  createdAt            DateTime       @default(now())
+  updatedAt            DateTime       @updatedAt
+  @@unique([connectionId, accountId])
+  @@index([connectionId, name])
+}
+
+model BankTransaction {
+  id                String      @id @default(cuid())
+  connectionId      String
+  accountId         String
+  transactionId     String
+  account           BankAccount @relation(fields: [connectionId, accountId], references: [connectionId, accountId], onDelete: Cascade)
+  amount            Float
+  transactionDate   DateTime    @db.Date
+  categoryPrimary   String?
+  categoryDetailed  String?
+  pending           Boolean     @default(false)
+  currencyCode      String?
+  createdAt         DateTime    @default(now())
+  updatedAt         DateTime    @updatedAt
+  @@unique([connectionId, transactionId])
+  @@index([connectionId, transactionDate])
+}
+
+// Personal reports are encrypted by the application before they reach Postgres.
+model CreditReport {
+  id                 String            @id @default(cuid())
+  ownerId            String
+  owner              ChandlerOwner              @relation("CreditReportOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  source             CreditReportSource
+  reportDate         DateTime?         @db.Date
+  fileSizeBytes      Int
+  encryptedContent   Bytes
+  encryptionIv       Bytes
+  encryptionAuthTag  Bytes
+  createdAt          DateTime          @default(now())
+  @@index([ownerId, createdAt])
 }

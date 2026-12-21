@@ -1,0 +1,168 @@
+.chandler-app{
+  color-scheme: dark;
+  --ink: #f3f5f7;
+  --muted: #8b96a3;
+  --soft: #b1bbc5;
+  --line: #29313a;
+  --panel: #12171d;
+  --panel-light: #171e25;
+  --accent: #b4e36c;
+  --accent-dark: #172111;
+  --blue: #9ebbd4;
+}
+
+.chandler-app *{ box-sizing: border-box; }
+.chandler-app{ margin: 0; min-height: 100%; scroll-behavior: smooth; }
+.chandler-app{ background: #0b0e12; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+.chandler-app a{ color: inherit; text-decoration: none; }
+.chandler-app a:hover{ color: var(--accent); }
+.chandler-app button, .chandler-app input{ font: inherit; }
+.chandler-app .eyebrow{ color: #8e9aa6; letter-spacing: .15em; font-size: 10px; font-weight: 750; }
+.chandler-app .brand-lockup{ display: flex; align-items: center; gap: 14px; }
+.chandler-app .brand-mark{ width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--accent); color: #13180f; font-size: 22px; font-weight: 850; letter-spacing: -.08em; }
+.chandler-app .brand-name{ margin-top: 4px; font-size: 13px; font-weight: 800; letter-spacing: .2em; }
+
+/* Public sign-in landing */
+.chandler-app .shell{ width: min(100% - 48px, 980px); min-height: 100vh; margin: 0 auto; padding: 11vh 0 80px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.chandler-app .shell h1{ margin: 62px 0 18px; max-width: 800px; font-size: clamp(48px, 8.5vw, 96px); line-height: .98; letter-spacing: -.07em; font-weight: 650; }
+.chandler-app .intro{ color: #adb7c1; font-size: 17px; line-height: 1.7; max-width: 650px; }
+.chandler-app .shell .intro{ margin: 0; }
+.chandler-app .status{ display: inline-flex; align-items: center; gap: 10px; margin: 32px 0 20px; border: 1px solid var(--line); background: #12171d; border-radius: 999px; padding: 11px 15px; color: #d5dbe1; font-size: 12px; }
+.chandler-app .dot{ width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px #b4e36c66; }
+.chandler-app .primary-link{ display: inline-flex; align-items: center; gap: 32px; border-radius: 10px; padding: 15px 19px; background: var(--accent); color: #12170f; font-size: 14px; font-weight: 800; transition: transform .15s ease, background .15s ease; }
+.chandler-app .primary-link:hover{ color: #12170f; background: #c5f082; transform: translateY(-1px); }
+.chandler-app .shell > .muted{ margin-top: 46px; }
+.chandler-app .muted{ color: #7f8a95; font-size: 12px; line-height: 1.7; max-width: 580px; }
+
+/* Login */
+.chandler-app .auth-shell{ min-height: 100vh; display: grid; place-items: center; padding: 24px; background: radial-gradient(ellipse at 50% 20%, #19211c 0%, #0b0e12 62%); }
+.chandler-app .auth-card{ width: min(100%, 430px); padding: 36px; background: #12171d; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 28px 90px #0006; }
+.chandler-app .auth-card h1{ font-size: 37px; letter-spacing: -.05em; margin: 38px 0 8px; }
+.chandler-app .auth-copy{ color: var(--soft); margin: 0 0 26px; font-size: 14px; }
+.chandler-app .auth-form{ display: grid; gap: 10px; }
+.chandler-app .auth-form label{ color: #c8d0d8; font-size: 12px; margin-top: 8px; }
+.chandler-app .auth-form input{ width: 100%; padding: 13px 14px; color: var(--ink); background: #0b1015; border: 1px solid #323c46; border-radius: 9px; outline: none; }
+.chandler-app .auth-form input:focus{ border-color: var(--accent); box-shadow: 0 0 0 3px #b4e36c1f; }
+.chandler-app .auth-form button, .chandler-app .secondary-button{ border: 0; border-radius: 9px; padding: 13px 16px; margin-top: 13px; background: var(--accent); color: #151a11; font-weight: 800; cursor: pointer; }
+.chandler-app .auth-form button:disabled{ opacity: .6; cursor: wait; }
+.chandler-app .form-error{ color: #ff9b9b; font-size: 13px; margin: 4px 0; }
+.chandler-app .auth-card > .muted{ margin: 22px 0 0; }
+
+/* Owner dashboard */
+.chandler-app .dashboard-shell{ min-height: 100vh; display: flex; }
+.chandler-app .sidebar{ position: sticky; top: 0; width: 238px; height: 100vh; min-height: 600px; flex: 0 0 238px; padding: 28px 17px 20px; display: flex; flex-direction: column; background: #0d1116; border-right: 1px solid #20272e; }
+.chandler-app .sidebar-brand{ display: flex; align-items: center; gap: 12px; padding: 2px 7px 34px; }
+.chandler-app .sidebar-brand .brand-mark{ width: 37px; height: 37px; border-radius: 11px; font-size: 19px; }
+.chandler-app .sidebar-brand strong, .chandler-app .sidebar-brand small{ display: block; }
+.chandler-app .sidebar-brand strong{ font-size: 11px; letter-spacing: .15em; }
+.chandler-app .sidebar-brand small{ color: #74818d; font-size: 9px; letter-spacing: .14em; margin-top: 5px; }
+.chandler-app .sidebar-label{ color: #66737f; font-size: 9px; font-weight: 800; letter-spacing: .16em; padding: 0 10px; margin: 4px 0 11px; }
+.chandler-app .nav-item{ display: flex; align-items: center; gap: 12px; padding: 11px 10px; color: #99a5af; border-radius: 8px; font-size: 12px; margin: 2px 0; }
+.chandler-app .nav-item:hover{ color: var(--ink); background: #151b21; }
+.chandler-app .nav-item.active{ color: var(--accent); background: #1a2415; }
+.chandler-app .nav-icon{ width: 18px; text-align: center; font-size: 15px; }
+.chandler-app .sidebar-spacer{ flex: 1; }
+.chandler-app .sidebar-owner{ border-top: 1px solid #252d35; padding: 17px 4px 3px; display: flex; align-items: center; gap: 10px; }
+.chandler-app .owner-avatar{ width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: #27323b; color: #dce5ec; font-size: 12px; font-weight: 800; }
+.chandler-app .sidebar-owner strong, .chandler-app .sidebar-owner small{ display: block; }
+.chandler-app .sidebar-owner strong{ font-size: 11px; }
+.chandler-app .sidebar-owner small{ color: #7f8a95; font-size: 10px; margin-top: 4px; }
+.chandler-app .dashboard-main{ min-width: 0; flex: 1; }
+.chandler-app .topbar{ height: 66px; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; border-bottom: 1px solid #20272e; }
+.chandler-app .topbar-context{ color: #83909b; font-size: 11px; letter-spacing: .025em; }
+.chandler-app .secondary-button{ margin: 0; padding: 8px 12px; background: #151b21; color: #bfc9d2; border: 1px solid #303941; font-size: 11px; font-weight: 600; }
+.chandler-app .secondary-button:hover{ border-color: #55616c; }
+.chandler-app .dashboard-content{ width: min(100% - 72px, 1210px); margin: 0 auto; padding: 42px 0 30px; }
+.chandler-app .welcome-row{ display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 27px; }
+.chandler-app .welcome-row h1{ font-size: clamp(30px, 4vw, 43px); line-height: 1.05; letter-spacing: -.055em; font-weight: 620; margin: 12px 0 9px; }
+.chandler-app .welcome-row .intro{ margin: 0; font-size: 13px; }
+.chandler-app .connection-pill{ display: flex; align-items: center; gap: 9px; white-space: nowrap; color: #bdc7ce; font-size: 9px; letter-spacing: .1em; font-weight: 800; padding: 9px 12px; border: 1px solid #303a42; background: #12181e; border-radius: 999px; }
+.chandler-app .connection-pill .dot{ width: 6px; height: 6px; }
+.chandler-app .stats-grid{ display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.chandler-app .stat-card{ min-height: 111px; padding: 17px 16px 14px; background: var(--panel); border: 1px solid #262e36; border-radius: 11px; }
+.chandler-app .stat-card span{ display: block; color: #a0aab4; font-size: 10px; }
+.chandler-app .stat-card strong{ display: block; margin-top: 14px; font-size: 28px; line-height: 1; letter-spacing: -.04em; font-weight: 650; }
+.chandler-app .stat-card small{ display: block; margin-top: 7px; color: #66737f; font-size: 9px; }
+.chandler-app .systems-section{ margin-top: 39px; }
+.chandler-app .section-heading, .chandler-app .panel-heading{ display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 15px; }
+.chandler-app .section-heading h2, .chandler-app .panel-heading h2{ color: #edf1f3; font-size: 19px; letter-spacing: -.03em; font-weight: 600; margin: 8px 0 0; }
+.chandler-app .section-note{ color: #72808b; font-size: 10px; margin-bottom: 2px; }
+.chandler-app .systems-grid{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+.chandler-app .system-card{ min-height: 179px; padding: 17px; background: linear-gradient(145deg, #141a20, #10151a); border: 1px solid #29323a; border-radius: 11px; }
+.chandler-app .system-card-top{ display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.chandler-app .system-number{ color: #66727d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; }
+.chandler-app .system-status{ display: inline-flex; align-items: center; gap: 6px; color: #a9b3bc; font-size: 9px; }
+.chandler-app .status-dot{ width: 6px; height: 6px; border-radius: 50%; background: #6d7780; }
+.chandler-app .status-live .status-dot{ background: var(--accent); box-shadow: 0 0 8px #b4e36c55; }
+.chandler-app .system-card h3{ font-size: 15px; margin: 22px 0 6px; font-weight: 650; }
+.chandler-app .system-card p{ color: #88949e; font-size: 10px; line-height: 1.55; min-height: 31px; margin: 0; }
+.chandler-app .system-link{ display: inline-flex; gap: 8px; margin-top: 15px; color: #c5dbab; font-size: 10px; }
+.chandler-app button.system-link{ padding: 0; border: 0; background: transparent; cursor: pointer; }
+.chandler-app button.system-link:disabled{ opacity: .55; cursor: wait; }
+.chandler-app .system-coming{ margin-top: 15px; color: #64717c; font-size: 10px; }
+.chandler-app .bank-status-message{ color: #b4e36c !important; }
+.chandler-app .bank-connection{ padding: 17px 0; border-top: 1px solid #252d35; }
+.chandler-app .credit-report-panel{ padding-bottom: 18px; }
+.chandler-app .credit-report-form{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 12px; margin: 18px 0; }
+.chandler-app .credit-report-form label{ display: grid; gap: 7px; color: #b6c0c8; font-size: 10px; }
+.chandler-app .credit-report-form input, .chandler-app .credit-report-form select{ width: 100%; min-width: 0; padding: 10px; color: var(--ink); background: #0b1015; border: 1px solid #323c46; border-radius: 8px; font-size: 11px; }
+.chandler-app .credit-report-form input[type="file"]{ padding: 7px; }
+.chandler-app .credit-upload-button{ justify-content: center; align-self: end; margin: 0; padding: 11px 12px !important; border: 1px solid #3a4931 !important; border-radius: 8px; background: #26341e !important; color: #d2ebb1 !important; }
+.chandler-app .credit-upload-button:disabled{ opacity: .5; cursor: not-allowed; }
+.chandler-app .credit-report-message{ color: #b4e36c !important; }
+.chandler-app .credit-report-list{ border-top: 1px solid #252d35; padding-top: 14px; }
+.chandler-app .credit-report-list h3{ color: #edf1f3; margin: 0 0 10px; font-size: 12px; }
+.chandler-app .credit-report-list > p{ color: #83909b; font-size: 10px; }
+.chandler-app .credit-report-row{ display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0; border-top: 1px solid #20272e; }
+.chandler-app .credit-report-row strong, .chandler-app .credit-report-row small{ display: block; }
+.chandler-app .credit-report-row strong{ font-size: 11px; }
+.chandler-app .credit-report-row small{ margin-top: 5px; color: #7f8a95; font-size: 9px; }
+.chandler-app .credit-report-actions{ display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.chandler-app .credit-report-actions button.system-link{ color: #e1a5a5; }
+.chandler-app .credit-report-panel > small{ display: block; color: #72808b; font-size: 9px; margin-top: 8px; }
+.chandler-app .bank-connection .section-heading h3{ color: #edf1f3; font-size: 13px; font-weight: 600; margin: 0; }
+.chandler-app .bank-connection .system-card strong{ display: block; margin: 10px 0 5px; font-size: 18px; }
+.chandler-app .bank-connection .system-card small{ display: block; margin-top: 12px; color: #66737f; font-size: 9px; }
+.chandler-app .dashboard-panel > small{ display: block; padding: 8px 0 14px; color: #72808b; font-size: 9px; }
+.chandler-app .dashboard-panel{ margin-top: 24px; padding: 20px 21px 0; background: var(--panel); border: 1px solid #29323a; border-radius: 11px; }
+.chandler-app .panel-heading{ align-items: center; margin-bottom: 11px; }
+.chandler-app .panel-heading h2{ font-size: 16px; }
+.chandler-app .panel-icon{ width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid #313b44; border-radius: 8px; color: #97a4af; }
+.chandler-app .dashboard-panel > p{ color: #99a5af; max-width: 770px; font-size: 11px; line-height: 1.7; margin: 0 0 18px; }
+.chandler-app .panel-footer{ min-height: 39px; display: flex; align-items: center; gap: 8px; border-top: 1px solid #252d35; color: #76828d; font-size: 9px; }
+.chandler-app .muted-dot{ width: 5px; height: 5px; background: #69747e; box-shadow: none; }
+.chandler-app .footer-divider{ color: #45515c; }
+.chandler-app .dashboard-footer{ display: flex; justify-content: space-between; gap: 16px; color: #65717b; font-size: 9px; padding: 18px 2px 0; }
+.chandler-app .dashboard-footer span{ letter-spacing: .12em; }
+
+@media (max-width: 1000px) {
+  .chandler-app .sidebar{ width: 200px; flex-basis: 200px; }
+  .chandler-app .dashboard-content{ width: min(100% - 44px, 1210px); }
+  .chandler-app .stats-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .chandler-app .sidebar{ position: static; width: 100%; height: auto; min-height: 0; flex: 0; padding: 13px 16px; border-right: 0; border-bottom: 1px solid #20272e; }
+  .chandler-app .dashboard-shell{ display: block; }
+  .chandler-app .sidebar-brand{ padding: 0; }
+  .chandler-app .sidebar-label, .chandler-app .nav-item, .chandler-app .sidebar-spacer, .chandler-app .sidebar-owner{ display: none; }
+  .chandler-app .topbar{ height: 52px; padding: 0 20px; }
+  .chandler-app .dashboard-content{ width: calc(100% - 40px); padding-top: 30px; }
+  .chandler-app .systems-grid{ grid-template-columns: 1fr; }
+  .chandler-app .system-card{ min-height: auto; }
+  .chandler-app .system-card h3{ margin-top: 15px; }
+  .chandler-app .system-card p{ min-height: 0; }
+  .chandler-app .credit-report-form{ grid-template-columns: 1fr; }
+  .chandler-app .credit-report-row{ align-items: flex-start; flex-direction: column; }
+  .chandler-app .welcome-row{ align-items: flex-start; flex-direction: column; gap: 16px; }
+  .chandler-app .stats-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chandler-app .dashboard-footer{ flex-direction: column; }
+}
+@media (max-width: 420px) {
+  .chandler-app .dashboard-content{ width: calc(100% - 30px); }
+  .chandler-app .stats-grid{ gap: 8px; }
+  .chandler-app .stat-card{ padding: 13px 12px; }
+  .chandler-app .topbar{ padding: 0 15px; }
+  .chandler-app .dashboard-panel{ padding: 16px 15px 0; }
+  .chandler-app .panel-footer{ flex-wrap: wrap; padding: 8px 0; }
+  .chandler-app .footer-divider{ display: none; }
+}

@@ -262,6 +262,22 @@ No new environment variables or schema migrations for this phase — it's
 built entirely on the database, auth, email, and storage already
 configured in Phases 1-4.
 
-## Deployment
-All 5 phases are now built. Ready for final Vercel deployment/configuration
-whenever you are — let me know and we'll go through it step by step.
+## Phase 6 — CHANDLER owner command center
+
+CHANDLER is integrated into this application at `/chandler`. The route is
+not linked from public pages, carries `noindex` metadata, and server-side
+checks require an admin or owner role. Client accounts are redirected to
+their portal. `/admin` links to CHANDLER for the existing site administrator.
+
+CHANDLER uses separate database tables in the same PostgreSQL database.
+Its migration adds those tables and does not replace NOW4LATERWEB client,
+agreement, payment, or file records. On the first successful admin sign-in,
+the same account ID is linked to a private `ChandlerOwner` record.
+
+The private personal credit-report vault reads `CREDIT_REPORT_ENCRYPTION_KEY`
+from server-side environment variables. Keep that secret in Vercel and keep
+a secure backup. The app does not send uploaded reports to AI or share them
+with customers.
+
+The dashboard's marketing, prospecting, and support areas still show setup
+status. They do not place calls, send messages, or run daily jobs yet.
