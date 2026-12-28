@@ -89,7 +89,10 @@ export async function GET(request: Request) {
       signal: AbortSignal.timeout(45_000),
       cache: "no-store",
     });
-    if (!response.ok) throw new Error(`Business-data provider returned HTTP ${response.status}.`);
+    if (!response.ok) {
+      const providerBody = (await response.text()).replace(/(authorization|password|login|token)\\s*[:=]\\s*[^,\\s}]+/gi, "$1=[redacted]").slice(0, 600);
+      throw new Error(`Business-data provider returned HTTP ${response.status}. Provider response: ${providerBody || "No response body returned."}`);
+    }
     const payload = await response.json();
     const task = payload?.tasks?.[0];
     if (!task || task.status_code !== 20000) throw new Error(task?.status_message || "Business-data search did not complete.");
