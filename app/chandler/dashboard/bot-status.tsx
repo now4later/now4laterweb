@@ -8,6 +8,7 @@ type BotStatus = { prospectScout: { status: string; sourceConnected: boolean; sc
 export default function BotStatus() {
   const [data, setData] = useState<BotStatus | null>(null);
   const [error, setError] = useState("");
+  const [showDiagnostics, setShowDiagnostics] = useState(false);
   useEffect(() => {
     let active = true;
     fetch("/api/chandler/bots", { cache: "no-store" }).then(async (response) => {
@@ -19,8 +20,9 @@ export default function BotStatus() {
   }, []);
 
   return <section className="dashboard-panel bot-status-panel" id="bots">
-    <div className="panel-heading"><div><div className="eyebrow">BOT AUTOMATION</div><h2>What the bots are doing</h2></div><span className="panel-icon">⚙</span></div>
+    <div className="panel-heading"><div><div className="eyebrow">BOT AUTOMATION</div><h2>What the bots are doing</h2></div><button type="button" className="panel-icon" aria-label="Open bot connection details" aria-expanded={showDiagnostics} onClick={() => setShowDiagnostics((open) => !open)}>⚙</button></div>
     <p>This status comes from real provider and run records. A bot only shows ready when its scheduled worker and data connection are available.</p>
+    {showDiagnostics && <div className="bot-check-grid" role="region" aria-label="Bot connection details"><div><span>DataForSEO login</span><strong>{data?.prospectScout.sourceConnected ? "Environment variables detected" : "Not detected"}</strong></div><div><span>Scheduled worker secret</span><strong>{data?.prospectScout.scheduleSecured ? "Detected" : "Not detected"}</strong></div><div><span>Next step</span><strong>Check provider connection and run history</strong></div></div>}
     {!data && !error && <p className="bot-status-line">Checking bot connections…</p>}
     {error && <p className="bot-status-line bot-status-error">{error}</p>}
     {data && <>
