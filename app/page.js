@@ -430,6 +430,7 @@ export default function Home() {
               <ul>
                 <li><a href="#contact">Get Started</a></li>
                 {CONTACT_EMAIL && <li><a href={`mailto:${CONTACT_EMAIL}`}>Email Us</a></li>}
+                <li><a href="/admin" aria-label="Admin login">Admin</a></li>
               </ul>
             </div>
           </div>
@@ -437,7 +438,6 @@ export default function Home() {
           <div className="footer-bottom">
             <span>© Now For Later LLC. All rights reserved.</span>
             <span>Professional websites built for what's next.</span>
-            <a href="/admin" aria-label="Admin login">Admin</a>
           </div>
         </div>
       </footer>
