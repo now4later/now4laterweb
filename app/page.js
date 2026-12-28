@@ -430,7 +430,7 @@ export default function Home() {
               <ul>
                 <li><a href="#contact">Get Started</a></li>
                 {CONTACT_EMAIL && <li><a href={`mailto:${CONTACT_EMAIL}`}>Email Us</a></li>}
-                <li className="admin-item"><a className="admin-link" href="/admin" aria-label="Admin login">Admin Login</a></li>
+                <li className="admin-item"><a className="admin-link" href="/admin" aria-label="Admin login">Admin</a></li>
               </ul>
             </div>
           </div>
