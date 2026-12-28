@@ -1275,36 +1275,28 @@ outline-offset:3px;
 }
 
 
-/* Make the Admin login easy to spot and centered in the Contact column. */
+/* Keep the Admin link discreet in the Contact column. */
 .admin-item{
-  justify-self:center;
-  margin-top:4px;
+  justify-self:start;
+  margin-top:0;
 }
 
 .admin-link{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:132px;
-  padding:10px 22px;
-  border:1px solid rgba(255,255,255,.28);
-  border-radius:10px;
-  background:var(--orange);
-  color:#fff;
-  font-size:14px;
-  font-weight:800;
-  text-align:center;
-  box-shadow:0 4px 0 #c83f12;
+  display:inline;
+  min-width:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:rgba(185,191,209,.58);
+  font-size:12px;
+  font-weight:500;
+  text-align:left;
+  box-shadow:none;
 }
 
 .admin-link:hover{
-  background:var(--blue);
+  background:transparent;
   color:#fff;
-  box-shadow:0 4px 0 var(--blue-dark);
-}
-
-@media(max-width:500px){
-  .admin-item{
-    justify-self:center;
-  }
+  box-shadow:none;
 }
