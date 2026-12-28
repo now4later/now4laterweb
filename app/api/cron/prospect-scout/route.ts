@@ -125,10 +125,11 @@ export async function GET(request: Request) {
     });
 
     const created = data.length ? await prisma.lead.createMany({ data, skipDuplicates: true }) : { count: 0 };
+    const savedLeads = data.length ? await prisma.lead.findMany({ where: { sourceRecordId: { in: data.map((item) => item.sourceRecordId) } }, select: { id: true } }) : [];
     const summary = `${created.count} new prospects added from ${city}, ${state}; ${items.length} listings reviewed.`;
     await prisma.botRun.update({ where: { id: run.id }, data: {
       status: "SUCCEEDED", finishedAt: new Date(), foundCount: items.length, createdCount: created.count, summary,
-      details: { city, state, categories: searchCategories, duplicateCount: Math.max(0, data.length - created.count) },
+      details: { city, state, categories: searchCategories, duplicateCount: Math.max(0, data.length - created.count), leadIds: savedLeads.map((lead) => lead.id) },
     } });
     return NextResponse.json({ status: "SUCCEEDED", found: items.length, created: created.count, summary });
   } catch (error) {
