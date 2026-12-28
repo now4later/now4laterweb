@@ -11,6 +11,7 @@ export default function BotStatus() {
   const [showDiagnostics, setShowDiagnostics] = useState(false);
   const [running, setRunning] = useState(false);
   const [runMessage, setRunMessage] = useState("");
+  const [expandedRuns, setExpandedRuns] = useState<string[]>([]);
 
   async function refreshStatus() {
     const response = await fetch("/api/chandler/bots", { cache: "no-store" });
@@ -75,7 +76,7 @@ export default function BotStatus() {
       </div>
       <div className="bot-run-list"><h3>Recent bot runs</h3>{data.runs.length === 0 ? <p>No runs yet. A run will appear here with its result or exact setup block.</p> : data.runs.map((run) => <article key={run.id}>
         <span className={"bot-run-dot bot-run-" + run.status.toLowerCase()} />
-        <div><strong>{run.status === "SUCCEEDED" ? run.summary || "Prospect Scout completed" : run.status === "BLOCKED" ? "Prospect Scout is waiting for a connection" : run.status === "FAILED" ? "Prospect Scout failed" : "Prospect Scout is running"}</strong><small>{new Date(run.startedAt).toLocaleString()} {run.status === "SUCCEEDED" ? " · " + run.createdCount + " added, " + run.foundCount + " reviewed" : ""}{run.error ? " · " + run.error : ""}</small></div>
+        <div><strong>{run.status === "SUCCEEDED" ? run.summary || "Prospect Scout completed" : run.status === "BLOCKED" ? "Prospect Scout is waiting for a connection" : run.status === "FAILED" ? "Prospect Scout failed" : "Prospect Scout is running"}</strong><small>{new Date(run.startedAt).toLocaleString()} {run.status === "SUCCEEDED" ? " · " + run.createdCount + " added, " + run.foundCount + " reviewed" : ""}</small>{run.error && <><button type="button" className="bot-run-details-button" aria-expanded={expandedRuns.includes(run.id)} onClick={() => setExpandedRuns((current) => current.includes(run.id) ? current.filter((id) => id !== run.id) : [...current, run.id])}>{expandedRuns.includes(run.id) ? "Hide details" : "View details"}</button>{expandedRuns.includes(run.id) && <p className="bot-run-error-detail" role="region" aria-label="Run failure details">{run.error}</p>}</>}</div>
       </article>)}</div>
       <small className="bot-disclosure">Calls, texts, and customer emails are separate workers and remain off until their provider connections and approved contact rules are configured.</small>
     </>}
