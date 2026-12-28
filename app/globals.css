@@ -1273,3 +1273,38 @@ ACCESSIBILITY
 outline:3px solid var(--yellow);
 outline-offset:3px;
 }
+
+
+/* Make the Admin login easy to spot and centered in the Contact column. */
+.admin-item{
+  justify-self:center;
+  margin-top:4px;
+}
+
+.admin-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:132px;
+  padding:10px 22px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:10px;
+  background:var(--orange);
+  color:#fff;
+  font-size:14px;
+  font-weight:800;
+  text-align:center;
+  box-shadow:0 4px 0 #c83f12;
+}
+
+.admin-link:hover{
+  background:var(--blue);
+  color:#fff;
+  box-shadow:0 4px 0 var(--blue-dark);
+}
+
+@media(max-width:500px){
+  .admin-item{
+    justify-self:center;
+  }
+}
