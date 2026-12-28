@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 type Run = { id: string; status: string; startedAt: string; finishedAt: string | null; foundCount: number; createdCount: number; summary: string | null; error: string | null };
+type RunLead = { id: string; businessName: string | null; website: string | null; city: string | null; state: string | null; email: string | null; phone: string | null; status: string; serviceInterest: string | null };
 type BotStatus = { prospectScout: { status: string; sourceConnected: boolean; scheduleSecured: boolean; leadsToday: number; target: number }; runs: Run[] };
 
 export default function BotStatus() {
@@ -12,6 +13,23 @@ export default function BotStatus() {
   const [running, setRunning] = useState(false);
   const [runMessage, setRunMessage] = useState("");
   const [expandedRuns, setExpandedRuns] = useState<string[]>([]);
+  const [runLeads, setRunLeads] = useState<Record<string, RunLead[]>>({});
+  const [loadingRun, setLoadingRun] = useState<string | null>(null);
+  const [runErrors, setRunErrors] = useState<Record<string, string>>({});
+
+  async function toggleRun(runId: string) {
+    if (expandedRuns.includes(runId)) { setExpandedRuns((current) => current.filter((id) => id !== runId)); return; }
+    setExpandedRuns((current) => [...current, runId]);
+    if (runLeads[runId]) return;
+    setLoadingRun(runId);
+    try {
+      const response = await fetch(`/api/chandler/bots/runs/${runId}`, { cache: "no-store" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Could not load this run’s prospects.");
+      setRunLeads((current) => ({ ...current, [runId]: result.leads || [] }));
+    } catch (reason) { setRunErrors((current) => ({ ...current, [runId]: reason instanceof Error ? reason.message : "Could not load prospects." })); }
+    finally { setLoadingRun(null); }
+  }
 
   async function refreshStatus() {
     const response = await fetch("/api/chandler/bots", { cache: "no-store" });
@@ -76,7 +94,21 @@ export default function BotStatus() {
       </div>
       <div className="bot-run-list"><h3>Recent bot runs</h3>{data.runs.length === 0 ? <p>No runs yet. A run will appear here with its result or exact setup block.</p> : data.runs.map((run) => <article key={run.id}>
         <span className={"bot-run-dot bot-run-" + run.status.toLowerCase()} />
-        <div><strong>{run.status === "SUCCEEDED" ? run.summary || "Prospect Scout completed" : run.status === "BLOCKED" ? "Prospect Scout is waiting for a connection" : run.status === "FAILED" ? "Prospect Scout failed" : "Prospect Scout is running"}</strong><small>{new Date(run.startedAt).toLocaleString()} {run.status === "SUCCEEDED" ? " · " + run.createdCount + " added, " + run.foundCount + " reviewed" : ""}</small>{run.error && <><button type="button" className="bot-run-details-button" aria-expanded={expandedRuns.includes(run.id)} onClick={() => setExpandedRuns((current) => current.includes(run.id) ? current.filter((id) => id !== run.id) : [...current, run.id])}>{expandedRuns.includes(run.id) ? "Hide details" : "View details"}</button>{expandedRuns.includes(run.id) && <p className="bot-run-error-detail" role="region" aria-label="Run failure details">{run.error}</p>}</>}</div>
+        <div className="bot-run-content"><strong>{run.status === "SUCCEEDED" ? run.summary || "Prospect Scout completed" : run.status === "BLOCKED" ? "Prospect Scout is waiting for a connection" : run.status === "FAILED" ? "Prospect Scout failed" : "Prospect Scout is running"}</strong><small>{new Date(run.startedAt).toLocaleString()} {run.status === "SUCCEEDED" ? " · " + run.createdCount + " added, " + run.foundCount + " reviewed" : ""}</small>
+          {run.status === "SUCCEEDED" && <button type="button" className="bot-run-details-button" aria-expanded={expandedRuns.includes(run.id)} onClick={() => void toggleRun(run.id)}>{expandedRuns.includes(run.id) ? "Hide prospects" : "View prospects"}</button>}
+          {expandedRuns.includes(run.id) && <div className="bot-run-prospects" role="region" aria-label="Prospects from this Scout run">
+            {loadingRun === run.id ? <p>Loading prospects…</p> : runErrors[run.id] ? <p className="bot-run-error-detail">{runErrors[run.id]}</p> : (runLeads[run.id] || []).length === 0 ? <p>No saved prospect records could be matched to this run.</p> : <>
+              <p className="bot-run-prospect-count">{runLeads[run.id].length} prospect records linked to this run</p>
+              {runLeads[run.id].map((lead) => <div className="bot-run-prospect" key={lead.id}>
+                <strong>{lead.businessName || "Unnamed business"}</strong>
+                <small>{[lead.city, lead.state].filter(Boolean).join(", ") || "Location not recorded"} · {lead.status.replaceAll("_", " ")}</small>
+                <div>{lead.website && <a href={lead.website} target="_blank" rel="noreferrer">Website</a>}{lead.phone && <a href={"tel:" + lead.phone}>{lead.phone}</a>}{lead.email && <a href={"mailto:" + lead.email}>{lead.email}</a>}</div>
+                <small>{lead.serviceInterest || "Service fit not selected"}</small>
+              </div>)}
+            </>}
+          </div>}
+          {run.error && <><button type="button" className="bot-run-details-button" aria-expanded={expandedRuns.includes(run.id)} onClick={() => setExpandedRuns((current) => current.includes(run.id) ? current.filter((id) => id !== run.id) : [...current, run.id])}>View error</button>{expandedRuns.includes(run.id) && <p className="bot-run-error-detail" role="region" aria-label="Run failure details">{run.error}</p>}</>}
+        </div>
       </article>)}</div>
       <small className="bot-disclosure">Calls, texts, and customer emails are separate workers and remain off until their provider connections and approved contact rules are configured.</small>
     </>}
